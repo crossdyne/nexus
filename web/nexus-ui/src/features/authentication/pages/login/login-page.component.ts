@@ -5,9 +5,9 @@ import { AuthenticationService } from "../../services/authentication.service";
 import { CryptoVersion, SecurityUtils, SrpClientService, SrpGroup, SrpKeyDerivationService } from "@crossdyne/security";
 import { Result } from "@crossdyne/toolkit";
 import { SrpChallengeResponse } from "../../models/srp-challenge.response";
-import { environment } from "../../../../environments/environment";
 import { firstValueFrom, Observable } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { ConfigService } from "../../../../core/services/config.service";
 
 @Component({
     selector: 'login-page',
@@ -22,6 +22,7 @@ export class LoginPageComponent {
     private readonly route = inject(ActivatedRoute);
     private readonly authApi = inject(AuthenticationService);
     private readonly destroyRef = inject(DestroyRef);
+    private readonly configService = inject(ConfigService);
 
     private readonly srpKeyDerivationService = new SrpKeyDerivationService();
     private readonly srpService = new SrpClientService();
@@ -134,7 +135,7 @@ export class LoginPageComponent {
         try { 
             const parsedUrl = new URL(url);
             
-            if (environment.production)
+            if (this.configService.isProduction)
                 return parsedUrl.hostname.endsWith('.crossdyne.com') || parsedUrl.hostname === 'crossdyne.com';
 
             return parsedUrl.hostname === 'localhost' || parsedUrl.hostname === '127.0.0.1' || parsedUrl.hostname.endsWith('.crossdyne.com') || parsedUrl.hostname === 'crossdyne.com';

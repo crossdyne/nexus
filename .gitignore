@@ -2,6 +2,10 @@
 # .gitignore — Visual Studio / .NET / Angular
 # =============================================================================
 
+**/*nexus-ui/config.json
+!config.template.json
+*dist
+
 # OS & Temporary Files
 *.tmp
 *.tmp_proj
