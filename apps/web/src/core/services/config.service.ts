@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 
@@ -12,8 +12,7 @@ export interface AppConfig {
 })
 export class ConfigService {
     private config: AppConfig | null = null;
-
-    constructor(private http: HttpClient) { }
+    private http: HttpClient = inject(HttpClient);
 
     async loadConfig(): Promise<void> {
         try {
