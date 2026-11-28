@@ -17,6 +17,9 @@ services:
       - Kafka__Consumer__AutoOffsetReset=Latest
       - Kafka__Consumer__EnableAutoCommit=false
       - Kafka__Consumer__EnablePartitionEof=false
+      - CORS__PolicyName=AllowFrontend
+      - CORS__DomainPattern=.crossdyne.ru
+      - CORS__Origins=http://127.0.0.1:4200,https://account.crossdyne.com,https://nexus.crossdyne.ru,https://api.crossdyne.ru
     restart: unless-stopped
     depends_on:
       - nexus-auth-api

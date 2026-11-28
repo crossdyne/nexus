@@ -45,13 +45,12 @@ namespace Nexus.Bff.Extensions
         public static IServiceCollection UseCors(this IServiceCollection services, IConfiguration configuration)
         {
             string policyName = configuration["CORS:PolicyName"] ?? "DefaultPolicy";
-            
+
             string[]? origins = configuration.GetSection("CORS:Origins").Get<string[]>();
 
-            if (origins == null || origins.Length == 0)
+            if (origins == null || origins.Length == 0 || (origins.Length == 1 && origins[0].Contains(",")))
             {
                 string? originsString = configuration["CORS:Origins"];
-                Console.WriteLine($"[CORS DEBUG] Массив пуст. Пробуем прочитать как строку: '{originsString}'");
                 
                 if (!string.IsNullOrWhiteSpace(originsString))
                     origins = originsString.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
