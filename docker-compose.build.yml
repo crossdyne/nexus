@@ -1,0 +1,24 @@
+services:
+  bff-workstation:
+    build:
+      context: .
+      dockerfile: apps/Nexus.Bff/Dockerfile
+    image: nexus/bff:1.0.0
+
+  auth-api:
+    build:
+      context: .
+      dockerfile: services/authentication/Nexus.Authentication.Api/Dockerfile
+    image: nexus/auth-api:1.0.0
+
+  user-management-api:
+    build:
+      context: .
+      dockerfile: services/user-management/Nexus.UserManagement.Api/Dockerfile
+    image: nexus/user-management-api:1.0.0
+
+  nexus-ui:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: nexus/ui:1.0.0

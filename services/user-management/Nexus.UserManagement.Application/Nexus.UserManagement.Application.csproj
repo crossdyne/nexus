@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <!-- <PackageReference Include="Konscious.Security.Cryptography.Argon2" /> -->
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Crossdyne.Toolkit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\dotnet\abstractions\Shared.Abstractions\Shared.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\libs\dotnet\contracts\Shared.Contracts\Shared.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\libs\dotnet\core\Shared.Application\Shared.Application.csproj" />
+    <ProjectReference Include="..\..\..\libs\dotnet\core\Shared.Kernel\Shared.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\libs\dotnet\validations\Shared.Validations\Shared.Validations.csproj" />
+    <ProjectReference Include="..\Nexus.UserManagement.Domain\Nexus.UserManagement.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>Nexus.UserManagement.Application</RootNamespace>
+    <AssemblyName>Nexus.UserManagement.Application</AssemblyName>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,42 @@
+{
+    "name": "users",
+    "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "services/user-management/Nexus.UserManagement.Api",
+    "projectType": "application",
+    "targets": {
+        "serve": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet run",
+                "cwd": "services/user-management/Nexus.UserManagement.Api"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch run",
+                    "cwd": "services/user-management/Nexus.UserManagement.Api"
+                },
+                "production": {
+                    "command": "dotnet run --configuration Release",
+                    "cwd": "services/user-management/Nexus.UserManagement.Api"
+                }
+            }
+        },
+        "build": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet build",
+                "cwd": "services/user-management/Nexus.UserManagement.Api"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch build",
+                    "cwd": "services/user-management/Nexus.UserManagement.Api"
+                },
+                "production": {
+                    "command": "dotnet build --configuration Release",
+                    "cwd": "services/user-management/Nexus.UserManagement.Api"
+                }
+            }
+        }
+    }
+}

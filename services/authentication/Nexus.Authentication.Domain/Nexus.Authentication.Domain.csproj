@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\dotnet\core\Shared.Kernel\Shared.Kernel.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>Nexus.Authentication.Domain</RootNamespace>
+    <AssemblyName>Nexus.Authentication.Domain</AssemblyName>
+  </PropertyGroup>
+
+</Project>

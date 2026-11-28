@@ -1,0 +1,42 @@
+{
+    "name": "auth",
+    "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "services/authentication/Nexus.Authentication.Api",
+    "projectType": "application",
+    "targets": {
+        "serve": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet run",
+                "cwd": "services/authentication/Nexus.Authentication.Api"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch run",
+                    "cwd": "services/authentication/Nexus.Authentication.Api"
+                },
+                "production": {
+                    "command": "dotnet run --configuration Release",
+                    "cwd": "services/authentication/Nexus.Authentication.Api"
+                }
+            }
+        },
+        "build": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet build",
+                "cwd": "services/authentication/Nexus.Authentication.Api"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch build",
+                    "cwd": "services/authentication/Nexus.Authentication.Api"
+                },
+                "production": {
+                    "command": "dotnet build --configuration Release",
+                    "cwd": "services/authentication/Nexus.Authentication.Api"
+                }
+            }
+        }
+    }
+}

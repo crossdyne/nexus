@@ -2,7 +2,7 @@
 # .gitignore — Visual Studio / .NET / Angular
 # =============================================================================
 
-**/*nexus-ui/config.json
+**/*apps/web/config.json
 !config.template.json
 *dist
 
@@ -219,3 +219,11 @@ _UpgradeReport_Files/
 *.sap
 *.vsp
 *.vspx
+
+
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+.angular
+
+!Shared.Test.Cache
