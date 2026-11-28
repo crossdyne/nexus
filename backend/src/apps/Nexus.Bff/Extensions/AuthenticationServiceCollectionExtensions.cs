@@ -42,13 +42,28 @@ namespace Nexus.Bff.Extensions
             return services;
         }
 
-        public static IServiceCollection UseCors(this IServiceCollection services)
+        public static IServiceCollection UseCors(this IServiceCollection services, IConfiguration configuration)
         {
+            string policyName = configuration["CORS:PolicyName"] ?? "DefaultPolicy";
+            
+            string[]? origins = configuration.GetSection("CORS:Origins").Get<string[]>();
+
+            if (origins == null || origins.Length == 0)
+            {
+                string? originsString = configuration["CORS:Origins"];
+                Console.WriteLine($"[CORS DEBUG] Массив пуст. Пробуем прочитать как строку: '{originsString}'");
+                
+                if (!string.IsNullOrWhiteSpace(originsString))
+                    origins = originsString.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                else
+                    origins = Array.Empty<string>();
+            }
+
             services.AddCors(options =>
             {
-                options.AddPolicy("AllowLocalFrontend", policy =>
+                options.AddPolicy(policyName, builder => 
                 {
-                    policy.WithOrigins("http://127.0.0.1:4200", "https://account.crossdyne.com")
+                    builder.WithOrigins(origins)
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();
@@ -58,7 +73,7 @@ namespace Nexus.Bff.Extensions
             return services;
         }
 
-        public static IServiceCollection AddCookie(this IServiceCollection services, IWebHostEnvironment environment)
+        public static IServiceCollection AddCookie(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie(options =>
@@ -68,18 +83,9 @@ namespace Nexus.Bff.Extensions
                 options.Cookie.HttpOnly = true;
                 options.SlidingExpiration = true;
 
-                if (environment.IsDevelopment())
-                {
-                    options.Cookie.Domain = "127.0.0.1"; 
-                    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; 
-                    options.Cookie.SameSite = SameSiteMode.Lax;
-                }
-                else
-                {
-                    options.Cookie.Domain = ".crossdyne.com"; 
-                    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-                    options.Cookie.SameSite = SameSiteMode.Strict;
-                }
+                options.Cookie.Domain = configuration["CORS:DomainPattern"]; 
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.SameSite = SameSiteMode.Strict;
 
                 options.Events.OnRedirectToLogin = context =>
                 {

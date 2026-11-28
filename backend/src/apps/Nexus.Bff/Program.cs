@@ -23,9 +23,9 @@ builder.Services
     .AddHttpClients(configuration)
     .RegisterMessaging(configuration)
     .AddDistributedLock()
-    .UseCors()
+    .UseCors(configuration)
     .AddSharedCryptoKeyForDecryptCookie(configuration)
-    .AddCookie(environment);
+    .AddCookie(configuration);
 
 var app = builder.Build();
 
@@ -34,10 +34,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+string corsPolicy = configuration["CORS:PolicyName"] ?? "AllowFrontend";
+
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseSerilogRequestLogging();
-app.UseCors("AllowLocalFrontend");
+app.UseCors(corsPolicy);
 app.UseAuthentication(); 
 app.UseAuthorization();  
 app.MapEndpoints(executingAssembly);
