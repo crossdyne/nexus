@@ -1,31 +1,28 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
-COPY ["backend/Directory.Packages.props", "./"]
+COPY ["Directory.Packages.props", "Directory.Build.props", "./"]
 
-COPY ["backend/src/apps/Nexus.Bff/Nexus.Bff.csproj", "backend/src/apps/Nexus.Bff/"]
+COPY ["apps/Nexus.Bff/Nexus.Bff.csproj", "apps/Nexus.Bff/"]
+COPY ["libs/dotnet/abstractions/Shared.Abstractions/Shared.Abstractions.csproj", "libs/dotnet/abstractions/Shared.Abstractions/"]
+COPY ["libs/dotnet/contracts/Shared.Contracts/Shared.Contracts.csproj", "libs/dotnet/contracts/Shared.Contracts/"]
+COPY ["libs/dotnet/core/Shared.Application/Shared.Application.csproj", "libs/dotnet/core/Shared.Application/"]
+COPY ["libs/dotnet/core/Shared.Kernel/Shared.Kernel.csproj", "libs/dotnet/core/Shared.Kernel/"]
+COPY ["libs/dotnet/core/Shared.Logging/Shared.Logging.csproj", "libs/dotnet/core/Shared.Logging/"]
+COPY ["libs/dotnet/infrastructure/Shared.Messaging/Shared.Messaging.csproj", "libs/dotnet/infrastructure/Shared.Messaging/"]
+COPY ["libs/dotnet/infrastructure/Shared.Redis/Shared.Redis.csproj", "libs/dotnet/infrastructure/Shared.Redis/"]
+COPY ["libs/dotnet/validations/Shared.Validations/Shared.Validations.csproj", "libs/dotnet/validations/Shared.Validations/"]
+COPY ["libs/dotnet/web/Shared.Web/Shared.Web.csproj", "libs/dotnet/web/Shared.Web/"]
 
-COPY ["backend/src/shared/abstractions/Shared.Abstractions/Shared.Abstractions.csproj", "backend/src/shared/abstractions/Shared.Abstractions/"]
-COPY ["backend/src/shared/contracts/Shared.Contracts/Shared.Contracts.csproj", "backend/src/shared/contracts/Shared.Contracts/"]
-COPY ["backend/src/shared/core/Shared.Application/Shared.Application.csproj", "backend/src/shared/core/Shared.Application/"]
-COPY ["backend/src/shared/core/Shared.Kernel/Shared.Kernel.csproj", "backend/src/shared/core/Shared.Kernel/"]
-COPY ["backend/src/shared/core/Shared.Logging/Shared.Logging.csproj", "backend/src/shared/core/Shared.Logging/"]
-COPY ["backend/src/shared/infrastructure/Shared.Messaging/Shared.Messaging.csproj", "backend/src/shared/infrastructure/Shared.Messaging/"]
-COPY ["backend/src/shared/infrastructure/Shared.Redis/Shared.Redis.csproj", "backend/src/shared/infrastructure/Shared.Redis/"]
-COPY ["backend/src/shared/validations/Shared.Validations/Shared.Validations.csproj", "backend/src/shared/validations/Shared.Validations/"]
-COPY ["backend/src/shared/web/Shared.Web/Shared.Web.csproj", "backend/src/shared/web/Shared.Web/"]
-
-RUN dotnet restore "backend/src/apps/Nexus.Bff/Nexus.Bff.csproj"
+RUN dotnet restore "apps/Nexus.Bff/Nexus.Bff.csproj"
 
 COPY . .
 
-WORKDIR "/src/backend/src/apps/Nexus.Bff"
-RUN dotnet publish -c Release -o /app/publish
+WORKDIR "/src/apps/Nexus.Bff"
+RUN dotnet publish -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0  AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 EXPOSE 80
-
 COPY --from=build /app/publish .
-
 ENTRYPOINT ["dotnet", "Nexus.Bff.dll"]

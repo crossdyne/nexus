@@ -1,18 +1,16 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 
-COPY package*.json ./
+COPY package*.json nx.json tsconfig.base.json ./
+COPY apps/web/ ./apps/web/
+
 RUN npm ci --frozen-lockfile
-
-COPY . .
-
-RUN npm run build -- --configuration production
+RUN npx nx build ui --configuration production
 
 FROM nginx:alpine
-
 RUN rm -rf /usr/share/nginx/html/*
 
-COPY --from=build /app/dist/nexus-ui/browser /usr/share/nginx/html
+COPY --from=build /app/dist/apps/web/browser /usr/share/nginx/html
 
 RUN echo 'server { \
     listen 80; \
