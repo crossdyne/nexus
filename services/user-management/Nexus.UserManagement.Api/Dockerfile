@@ -3,10 +3,10 @@ WORKDIR /src
 
 COPY ["Directory.Packages.props", "Directory.Build.props", "./"]
 
-COPY ["services/UserManagement/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj", "services/UserManagement/Nexus.UserManagement.Api/"]
-COPY ["services/UserManagement/Nexus.UserManagement.Application/Nexus.UserManagement.Application.csproj", "services/UserManagement/Nexus.UserManagement.Application/"]
-COPY ["services/UserManagement/Nexus.UserManagement.Infrastructure/Nexus.UserManagement.Infrastructure.csproj", "services/UserManagement/Nexus.UserManagement.Infrastructure/"]
-COPY ["services/UserManagement/Nexus.UserManagement.Domain/Nexus.UserManagement.Domain.csproj", "services/UserManagement/Nexus.UserManagement.Domain/"]
+COPY ["services/user-management/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj", "services/user-management/Nexus.UserManagement.Api/"]
+COPY ["services/user-management/Nexus.UserManagement.Application/Nexus.UserManagement.Application.csproj", "services/user-management/Nexus.UserManagement.Application/"]
+COPY ["services/user-management/Nexus.UserManagement.Infrastructure/Nexus.UserManagement.Infrastructure.csproj", "services/user-management/Nexus.UserManagement.Infrastructure/"]
+COPY ["services/user-management/Nexus.UserManagement.Domain/Nexus.UserManagement.Domain.csproj", "services/user-management/Nexus.UserManagement.Domain/"]
 
 COPY ["libs/dotnet/abstractions/Shared.Abstractions/Shared.Abstractions.csproj", "libs/dotnet/abstractions/Shared.Abstractions/"]
 COPY ["libs/dotnet/contracts/Shared.Contracts/Shared.Contracts.csproj", "libs/dotnet/contracts/Shared.Contracts/"]
@@ -20,11 +20,11 @@ COPY ["libs/dotnet/infrastructure/Shared.Redis/Shared.Redis.csproj", "libs/dotne
 COPY ["libs/dotnet/validations/Shared.Validations/Shared.Validations.csproj", "libs/dotnet/validations/Shared.Validations/"]
 COPY ["libs/dotnet/web/Shared.Web/Shared.Web.csproj", "libs/dotnet/web/Shared.Web/"]
 
-RUN dotnet restore "services/UserManagement/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj"
+RUN dotnet restore "services/user-management/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj"
 
 COPY . .
 
-WORKDIR "/src/services/UserManagement/Nexus.UserManagement.Api"
+WORKDIR "/src/services/user-management/Nexus.UserManagement.Api"
 RUN dotnet publish -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime

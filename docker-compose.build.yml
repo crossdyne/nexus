@@ -8,13 +8,13 @@ services:
   auth-api:
     build:
       context: .
-      dockerfile: services/Authentication/Nexus.Authentication.Api/Dockerfile
+      dockerfile: services/authentication/Nexus.Authentication.Api/Dockerfile
     image: nexus/auth-api:1.0.0
 
   user-management-api:
     build:
       context: .
-      dockerfile: services/UserManagement/Nexus.UserManagement.Api/Dockerfile
+      dockerfile: services/user-management/Nexus.UserManagement.Api/Dockerfile
     image: nexus/user-management-api:1.0.0
 
   nexus-ui:

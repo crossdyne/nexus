@@ -32,9 +32,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\services\Authentication\Nexus.Authentication.Application\Nexus.Authentication.Application.csproj" />
-    <ProjectReference Include="..\..\..\..\services\Authentication\Nexus.Authentication.Domain\Nexus.Authentication.Domain.csproj" />
-    <ProjectReference Include="..\..\..\..\services\Authentication\Nexus.Authentication.Infrastructure\Nexus.Authentication.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\..\services\authentication\Nexus.Authentication.Application\Nexus.Authentication.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\services\authentication\Nexus.Authentication.Domain\Nexus.Authentication.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\services\authentication\Nexus.Authentication.Infrastructure\Nexus.Authentication.Infrastructure.csproj" />
     <ProjectReference Include="..\..\shared\Shared.Test.Cache\Shared.Test.Cache.csproj" />
   </ItemGroup>
 

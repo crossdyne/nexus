@@ -31,9 +31,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\services\UserManagement\Nexus.UserManagement.Application\Nexus.UserManagement.Application.csproj" />
-    <ProjectReference Include="..\..\..\..\services\UserManagement\Nexus.UserManagement.Domain\Nexus.UserManagement.Domain.csproj" />
-    <ProjectReference Include="..\..\..\..\services\UserManagement\Nexus.UserManagement.Infrastructure\Nexus.UserManagement.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\..\services\user-management\Nexus.UserManagement.Application\Nexus.UserManagement.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\services\user-management\Nexus.UserManagement.Domain\Nexus.UserManagement.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\services\user-management\Nexus.UserManagement.Infrastructure\Nexus.UserManagement.Infrastructure.csproj" />
     <ProjectReference Include="..\..\shared\Shared.Test.Cache\Shared.Test.Cache.csproj" />
   </ItemGroup>
 

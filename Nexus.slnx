@@ -33,18 +33,18 @@
     <Project Path="apps/Nexus.Bff/Nexus.Bff.csproj" />
   </Folder>
 
-  <Folder Name="/services/Authentication/">
-    <Project Path="services/Authentication/Nexus.Authentication.Api/Nexus.Authentication.Api.csproj" />
-    <Project Path="services/Authentication/Nexus.Authentication.Application/Nexus.Authentication.Application.csproj" />
-    <Project Path="services/Authentication/Nexus.Authentication.Domain/Nexus.Authentication.Domain.csproj" />
-    <Project Path="services/Authentication/Nexus.Authentication.Infrastructure/Nexus.Authentication.Infrastructure.csproj" />
+  <Folder Name="/services/authentication/">
+    <Project Path="services/authentication/Nexus.Authentication.Api/Nexus.Authentication.Api.csproj" />
+    <Project Path="services/authentication/Nexus.Authentication.Application/Nexus.Authentication.Application.csproj" />
+    <Project Path="services/authentication/Nexus.Authentication.Domain/Nexus.Authentication.Domain.csproj" />
+    <Project Path="services/authentication/Nexus.Authentication.Infrastructure/Nexus.Authentication.Infrastructure.csproj" />
   </Folder>
 
-  <Folder Name="/services/UserManagement/">
-    <Project Path="services/UserManagement/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj" />
-    <Project Path="services/UserManagement/Nexus.UserManagement.Application/Nexus.UserManagement.Application.csproj" />
-    <Project Path="services/UserManagement/Nexus.UserManagement.Domain/Nexus.UserManagement.Domain.csproj" />
-    <Project Path="services/UserManagement/Nexus.UserManagement.Infrastructure/Nexus.UserManagement.Infrastructure.csproj" />
+  <Folder Name="/services/user-management/">
+    <Project Path="services/user-management/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj" />
+    <Project Path="services/user-management/Nexus.UserManagement.Application/Nexus.UserManagement.Application.csproj" />
+    <Project Path="services/user-management/Nexus.UserManagement.Domain/Nexus.UserManagement.Domain.csproj" />
+    <Project Path="services/user-management/Nexus.UserManagement.Infrastructure/Nexus.UserManagement.Infrastructure.csproj" />
   </Folder>
 
   <Folder Name="/tests/dotnet/integration/">

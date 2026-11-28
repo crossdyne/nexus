@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\services\UserManagement\Nexus.UserManagement.Domain\Nexus.UserManagement.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\services\user-management\Nexus.UserManagement.Domain\Nexus.UserManagement.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
