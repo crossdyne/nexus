@@ -225,3 +225,5 @@ _UpgradeReport_Files/
 .nx/workspace-data
 .nx/migrate-runs
 .angular
+
+!Shared.Test.Cache

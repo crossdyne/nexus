@@ -1,0 +1,64 @@
+<Solution>
+
+  <Folder Name="/libs/dotnet/abstractions/">
+    <Project Path="libs/dotnet/abstractions/Shared.Abstractions/Shared.Abstractions.csproj" />
+  </Folder>
+
+  <Folder Name="/libs/dotnet/contracts/">
+    <Project Path="libs/dotnet/contracts/Shared.Contracts/Shared.Contracts.csproj" />
+  </Folder>
+
+  <Folder Name="/libs/dotnet/core/">
+    <Project Path="libs/dotnet/core/Shared.Application/Shared.Application.csproj" />
+    <Project Path="libs/dotnet/core/Shared.Kernel/Shared.Kernel.csproj" />
+    <Project Path="libs/dotnet/core/Shared.Logging/Shared.Logging.csproj" />
+  </Folder>
+
+  <Folder Name="/libs/dotnet/infrastructure/">
+    <Project Path="libs/dotnet/infrastructure/Shared.Dapper/Shared.Dapper.csproj" />
+    <Project Path="libs/dotnet/infrastructure/Shared.EntityFramework/Shared.EntityFramework.csproj" />
+    <Project Path="libs/dotnet/infrastructure/Shared.Messaging/Shared.Messaging.csproj" />
+    <Project Path="libs/dotnet/infrastructure/Shared.Redis/Shared.Redis.csproj" />
+  </Folder>
+
+  <Folder Name="/libs/dotnet/validations/">
+    <Project Path="libs/dotnet/validations/Shared.Validations/Shared.Validations.csproj" />
+  </Folder>
+
+  <Folder Name="/libs/dotnet/web/">
+    <Project Path="libs/dotnet/web/Shared.Web/Shared.Web.csproj" />
+  </Folder>
+
+  <Folder Name="/apps/">
+    <Project Path="apps/Nexus.Bff/Nexus.Bff.csproj" />
+  </Folder>
+
+  <Folder Name="/services/Authentication/">
+    <Project Path="services/Authentication/Nexus.Authentication.Api/Nexus.Authentication.Api.csproj" />
+    <Project Path="services/Authentication/Nexus.Authentication.Application/Nexus.Authentication.Application.csproj" />
+    <Project Path="services/Authentication/Nexus.Authentication.Domain/Nexus.Authentication.Domain.csproj" />
+    <Project Path="services/Authentication/Nexus.Authentication.Infrastructure/Nexus.Authentication.Infrastructure.csproj" />
+  </Folder>
+
+  <Folder Name="/services/UserManagement/">
+    <Project Path="services/UserManagement/Nexus.UserManagement.Api/Nexus.UserManagement.Api.csproj" />
+    <Project Path="services/UserManagement/Nexus.UserManagement.Application/Nexus.UserManagement.Application.csproj" />
+    <Project Path="services/UserManagement/Nexus.UserManagement.Domain/Nexus.UserManagement.Domain.csproj" />
+    <Project Path="services/UserManagement/Nexus.UserManagement.Infrastructure/Nexus.UserManagement.Infrastructure.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/dotnet/integration/">
+    <Project Path="tests/dotnet/integration/Nexus.Authentication.Integration.Tests/Nexus.Authentication.Integration.Tests.csproj" />
+    <Project Path="tests/dotnet/integration/Nexus.UserManagement.Integration.Tests/Nexus.UserManagement.Integration.Tests.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/dotnet/shared/">
+    <Project Path="tests/dotnet/shared/Shared.Test.Cache/Shared.Test.Cache.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/dotnet/unit/">
+    <Project Path="tests/dotnet/unit/Nexus.Shared.Unit.Tests/Nexus.Shared.Unit.Tests.csproj" />
+    <Project Path="tests/dotnet/unit/Nexus.UserManagement.Unit.Tests/Nexus.UserManagement.Unit.Tests.csproj" />
+  </Folder>
+
+</Solution>
