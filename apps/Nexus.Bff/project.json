@@ -1,0 +1,42 @@
+{
+    "name": "bff",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/Nexus.Bff",
+    "projectType": "application",
+    "targets": {
+        "serve": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet run",
+                "cwd": "apps/Nexus.Bff"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch run",
+                    "cwd": "apps/Nexus.Bff"
+                },
+                "production": {
+                    "command": "dotnet run --configuration Release",
+                    "cwd": "apps/Nexus.Bff"
+                }
+            }
+        },
+        "build": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet build",
+                "cwd": "apps/Nexus.Bff"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "dotnet watch build",
+                    "cwd": "apps/Nexus.Bff"
+                },
+                "production": {
+                    "command": "dotnet build --configuration Release",
+                    "cwd": "apps/Nexus.Bff"
+                }
+            }
+        }
+    }
+}
