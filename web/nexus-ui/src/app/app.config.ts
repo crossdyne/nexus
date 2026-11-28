@@ -1,4 +1,5 @@
-import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners, provideAppInitializer, inject 
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -7,11 +8,17 @@ import { credentialsInterceptor } from '../core/interceptors/credentials.interce
 import { authErrorInterceptor } from '../core/interceptors/auth-error.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
+import { ConfigService } from '../core/services/config.service';
 
 registerLocaleData(localeRu);
 
 export const appConfig: ApplicationConfig = {
     providers: [
+        provideAppInitializer(() => {
+            const configService = inject(ConfigService);
+            return configService.loadConfig();
+        }),
+ 
         provideHttpClient(withInterceptors([bffBaseUrlInterceptor, credentialsInterceptor, authErrorInterceptor])),
         provideBrowserGlobalErrorListeners(),
         provideRouter(routes),
